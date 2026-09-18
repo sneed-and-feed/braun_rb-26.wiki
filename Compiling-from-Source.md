@@ -1,6 +1,6 @@
 # Compiling from Source (Multi-Platform Build Guide)
 
-The BRAUN RB-26 is built using standard **CMake 3.22+** with a pure C++20 real-time DSP core and JUCE 8.
+The BRAUN RB-26 is built using standard **CMake 3.22+** with a real-time safe C++20 DSP core and JUCE 8.0.6.
 
 ---
 
@@ -8,7 +8,7 @@ The BRAUN RB-26 is built using standard **CMake 3.22+** with a pure C++20 real-t
 
 ### Windows 10 / 11 (x64 / ARM64)
 - **Visual Studio 2022** (Community, Professional, or Enterprise) with the **"Desktop development with C++"** workload.
-- **CMake 3.22+** (included with Visual Studio or via winget/Chocolatey).
+- **CMake 3.22+** (bundled with Visual Studio or via winget/Chocolatey).
 - **Git** for version control.
 - *(Automatic)*: The Microsoft WebView2 NuGet package (1.0.2849.39) is automatically downloaded and extracted into the build directory during CMake configuration.
 
@@ -78,7 +78,7 @@ The build system exposes several high-level switches:
 | CMake Option | Default | Description |
 |---|---|---|
 | `RB26_USE_WEBVIEW` | `ON` | **Embedded Web GUI vs Pure Native JUCE UI**: When `ON`, embeds the GPU-accelerated HTML/CSS/Canvas rackmount interface via WebView2 / WebKitGTK. When `OFF`, builds a pure native JUCE LookAndFeel UI with zero web dependencies. |
-| `RB26_BUILD_TESTS` | `ON` | **Test Suite Targets**: Builds automated headless verification test runners (`rb26_headless_dsp_tests`, `rb26_dsp_tests`, `rb26_laf_tests`, `rb26_web_resource_tests`, `rb26_m4_tests`). Pass `OFF` for streamlined plugin packaging. |
+| `RB26_BUILD_TESTS` | `ON` | **Test Suite Targets**: Builds automated headless verification test runners (`rb26_headless_dsp_tests`, `rb26_dsp_tests`, `rb26_laf_tests`, `rb26_web_resource_tests`, `rb26_m4_tests`, `rb26_diag_modal`). Pass `OFF` for streamlined plugin packaging. |
 | `CMAKE_BUILD_TYPE` | `Release` | Standard CMake build configuration (`Release`, `Debug`, `RelWithDebInfo`). |
 
 ---
@@ -101,7 +101,7 @@ cmake --build build --config Release -j
 
 ### Pure Native JUCE UI (No WebKit / Zero Web Overhead)
 
-If you are running on lightweight Linux distros or desire an ultra-low-memory native JUCE interface without WebKitGTK or WebView2:
+If you are running on lightweight Linux distributions or desire an ultra-low-memory native JUCE interface without WebKitGTK or WebView2:
 ```bash
 cmake -B build -DCMAKE_BUILD_TYPE=Release -DRB26_USE_WEBVIEW=OFF
 cmake --build build --config Release -j
@@ -120,25 +120,25 @@ cmake --build build --config Release -j
 ## 4. Running the Verification Test Suites
 
 ### Automated C++ DSP Verification (CTest)
-Run the real-time safety, non-Euclidean manifold, and DSP stability test harnesses:
+Run the real-time safety, non-Euclidean manifold, concurrency, and DSP stability test harnesses:
 ```bash
 ctest --test-dir build -C Release --output-on-failure
 ```
-*Expected output:*
-```
-100% tests passed, 0 tests failed out of 4
-```
+*Expected test targets:*
+- `rb26_headless_dsp_tests`: 389 / 389 passed across Tiers 1–4 (finite impulse, float denormal flush, NaN/inf sanitization, DC offset rejection).
+- `rb26_m4_tests`: Concurrency and routing safety, 0 data races, 0 memory allocations on audio threads.
+- `rb26_diag_modal`: Modal matrix and freeze decay release calibration test (RMS < 0.01 within 2.0s after unfreeze).
 
-### JavaScript Web Audio Test Suite
-Validate the web audio DSP engine, preset JSON structures, touch disambiguation, and CRT mathematical tables:
+### JavaScript Web Audio & Parameter Test Suite
+Validate the Web Audio DSP engine, 27-parameter APVTS bindings, touch disambiguation, and CRT mathematical tables:
 ```bash
 npm test
 ```
 *Expected output:*
 ```
-ℹ tests 32
+ℹ tests 56
 ℹ suites 11
-ℹ pass 32
+ℹ pass 56
 ℹ fail 0
 ```
 
@@ -146,4 +146,4 @@ npm test
 ```bash
 npm run test:browser
 ```
-Tests live DOM elements, AudioContext instantiation, AudioWorklet lifecycle, and vector scope rendering under a headless browser.
+Tests live DOM elements, 22 rotary knob containers, AudioContext instantiation, AudioWorklet lifecycle, and CRT vector scope rendering under a headless browser.

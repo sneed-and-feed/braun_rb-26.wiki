@@ -1,41 +1,90 @@
 # Preset Cookbook & Studio Recipes
 
-The BRAUN RB-26 ships with 10 factory presets engineered to demonstrate the acoustic and musical range of its spatial manifolds, low-end matrix, and bidirectional pitch shifters.
+The BRAUN RB-26 ships with 10 factory presets engineered to demonstrate the acoustic and musical range of its spatial manifolds, low-end matrix, bidirectional pitch shifters, and the **Deck 04 Pitch Booster** saturation stage.
 
 ---
 
-## The 10 Curated Factory Presets
+## 1. The 10 Curated Factory Presets
 
-| # | Preset Name | Manifold Geometry | RT60 | Shimmer / Dimmer | Primary Application |
+The 10 factory presets are identical across native C++ plugin targets (VST3, CLAP, AU, Standalone) and the client-side Web Audio engine:
+
+| # | Preset Name | Category | RT60 | Pitch Architecture | Primary Application |
 |---|---|---|---|---|---|
-| **1** | **CALIBRATED DEFAULT** | Poincaré Hyperbolic | `6.5 s` | Moderate Shimmer (`+12st`), Mild Dimmer | Universal balanced studio baseline; pristine vocals, synths, and acoustic guitars. |
-| **2** | **HAROLD BUDD · PAVILION** | Anharmonic Spruce | `14.0 s` | High Shimmer (`+12st`), Zero Dimmer | Intimate felt piano, gentle una corda damping, warm wooden soundboard resonance, floating bloom. |
-| **3** | **ENO DUAL DRONE AMBIENT** | Poincaré Hyperbolic | `24.0 s` | Balanced Shimmer & Dimmer | Sustained microtonal drone beds; transient ducking protects low-end from runaway modal buildup. |
-| **4** | **BLADE RUNNER SHIMMER** | Whispering Gallery | `12.5 s` | Maximum Shimmer (`+12st` / `+24st`) | CS-80 synthetic brass, lush soaring pads, and celestial science-fiction soundscapes. |
-| **5** | **POINCARÉ HYPERBOLIC VOID** | Poincaré Hyperbolic | `45.0 s` | Negative Curvature | Boundless ambient void with exponential spatial dispersion and dark high-frequency roll-off. |
-| **6** | **WHISPERING GALLERY CAUSTIC** | Whispering Gallery | `8.0 s` | Zero Pitch Shift | Circular caustic reflections wrapping around the stereo horizon; ideal for percussion and rhythmic arpeggios. |
-| **7** | **SPRUCE SOUNDBOARD RESONANCE**| Anharmonic Spruce | `4.2 s` | Gentle Shepard Spiral | Physical wooden plate formants; turns sterile DI guitars and synths into resonant acoustic instruments. |
-| **8** | **STOCKHAUSEN KLANGDOM** | Stockhausen Sphere | `16.0 s` | Multi-Vector Golden LFO | 3D spherical spatial diffusion; dynamic multi-vector swirl across the stereo panorama. |
-| **9** | **CATHEDRAL OF INFINITE SUSPENSE**| Poincaré Hyperbolic | `60.0 s` | Freeze Hold Enabled | Endless sustained ambient wash; suspends any incoming chord indefinitely. |
-| **10**| **DEEP SEA ABYSSAL DIMMER** | Poincaré Hyperbolic | `18.0 s` | Heavy Dimmer (`-12st` / `-7st`) | Sub-harmonic dark foundation; turns bright leads and plucks into subterranean abyssal drones. |
+| **1** | **CALIBRATED DEFAULT** | Studio General | `6.5 s` | Moderate Shimmer (`+12st`), Mild Dimmer | Universal balanced studio baseline; pristine vocals, lead synths, and acoustic guitars. |
+| **2** | **AMBIENT_GUITAR_CLOUD** | Ambient / Guitar | `9.5 s` | Shimmer (`+12st`), Dimmer (`-12st`) | Expansive ambient guitar bloom with wide stereo spread (`140%`) and smooth high damping. |
+| **3** | **AS42_SHIMMER_COMPANION** | Vintage Shimmer | `8.5 s` | +12st Shimmer, Tail Mod (`0.65 Hz`) | Warm vintage tape-modulated plate tuned specifically as companion for the BRAUN AS-42. |
+| **4** | **SOFT_FELT_ACOUSTIC_HALL** | Acoustic / Piano | `4.8 s` | Subtle Shimmer, Gentle Regen | Warm, intimate wooden hall tuned for felt piano and chamber strings with organic damping. |
+| **5** | **GERMAN_PLATE_140** | Vintage Plate | `3.8 s` | Shimmer (`+12st`), High Diffusion (`92%`) | High-density EMT-style steel plate emulation with fast onset diffusion and shimmering top-end dispersion. |
+| **6** | **CATHEDRAL_DIFFUSION** | Hall / Cathedral | `18.0 s` | Pristine Shimmer, Long Bloom (`140 ms`) | Massive acoustic cathedral with floating high-frequency bloom and wide stereo panorama (`160%`). |
+| **7** | **ETHEREAL_SYNTH_PAD** | Synthesizer | `10.5 s` | Balanced Shimmer (`55%`) & Dimmer (`40%`) | Lush tail engineered for polyphonic pads and brass, preventing mid-range clutter. |
+| **8** | **BLOOM_SHIMMER_VOID** | Ambient / Shimmer | `14.0 s` | Cascading Shimmer (`60%`), Long Bloom (`160 ms`) | Boundless ambient void where octave reflections bloom gently behind melodic phrases. |
+| **9** | **INFINITE_ETHEREAL_FREEZE** | Freeze / Sustained | `4.5 s` | Freeze Hold Enabled, Recalibrated Release | Lossless infinite sustaining texture; releases cleanly over 4.5s upon unfreeze without runaway feedback. |
+| **10** | **SUB_BASS_PRESERVER** | Studio Bass Mix | `4.5 s` | Punch Ducking (`85%`), Sub Mono (`150 Hz`) | Decoupled low-end preservation isolating kick/sub fundamentals while adding three-dimensional space. |
 
 ---
 
-## Studio Recipes: Pairing RB-26 with BRAUN AS-42
+## 2. Dialing in the Pitch Booster Knob
 
-When running the **BRAUN AS-42 Ambient Synthesizer** into the **BRAUN RB-26 Reverberator**, try these classic combinations:
+The **PITCH BOOSTER** rotary knob (`pitch_boost`, located on Deck 04) drives the decoupled pitch return bus into an oversampled (2x) $C^1$ cubic Hermite soft saturator waveshaper. Rather than relying on external overdrive plugins, the RB-26 generates analog warmth directly inside the reverberation tail.
+
+```mermaid
+graph LR
+    SUB_PITCH["Pitch Shifter Output"] --> BOOST_KNOB["Pitch Booster Knob (0.0 to +18.0 dB)"]
+    BOOST_KNOB --> HERMITE_SAT["C¹ Cubic Hermite Waveshaper"]
+    HERMITE_SAT --> WARM_TAIL["Warm Saturated Reverb Tail"]
+```
+
+### Technique 1: Saturated Shimmer Halo (+6.0 dB to +12.0 dB)
+- **Goal**: In modern ambient and cinematic scoring, clean pitch-shifted shimmer often sounds too glassy or digitally sharp.
+- **Settings**:
+  - `shimmer_send`: `50%` to `65%` (`+12 st` Octave).
+  - `pitch_feedback`: `40%` to `50%`.
+  - `pitch_boost`: Turn from `0.0 dB` up to `+8.5 dB`.
+- **Acoustic Result**: As the pitch reflections exceed the Hermite saturation knee ($k = 0.72$), the peaks are smoothly compressed into analog tape-style odd harmonics. The shimmer wraps around the dry source as a velvety golden halo rather than piercing upper frequencies.
+
+### Technique 2: Gritty Abyssal Sub-Harmonic Drone (+9.0 dB to +16.0 dB)
+- **Goal**: Transform clean synthesizers or electric guitars into subterranean, doom-laden tectonic soundscapes.
+- **Settings**:
+  - `shimmer_send`: `0%` (off).
+  - `dimmer_send`: `60%` (`-12 st` Sub-Octave).
+  - `pitch_blend`: `-1.0` (100% Dimmer).
+  - `pitch_feedback`: `55%`.
+  - `pitch_boost`: Advance to `+12.0 dB` or `+15.0 dB`.
+  - `sub_mono_hz`: `140 Hz` (keeps sub-bass strictly in mono).
+- **Acoustic Result**: The sub-octave reflections overdrive into a warm, roaring harmonic growl reminiscent of vintage analog consoles pushed into the red, while the master limiter protects your DAW master bus.
+
+### Technique 3: Lo-Fi Vintage Tape Drift (+3.0 dB to +6.0 dB)
+- **Goal**: Emulate 1970s tape delay loops where recirculating echoes gradually saturate and degrade over time.
+- **Settings**:
+  - `pitch_feedback`: `60%`.
+  - `pitch_delay_ms`: `220 ms`.
+  - `pitch_boost`: Set to `+4.5 dB`.
+  - `tail_mod_rate_hz`: `0.85 Hz`.
+  - `tail_mod_depth_ms`: `3.5 ms`.
+- **Acoustic Result**: Each repetition incurs subtle cubic saturation while the golden-ratio LFO modulates the tape travel, producing natural analog tape wow and flutter.
+
+---
+
+## 3. Studio Recipes: Pairing RB-26 with BRAUN AS-42
+
+When running the **BRAUN AS-42 Ambient Synthesizer** into the **BRAUN RB-26 Reverberator**, try these production recipes:
 
 ### Recipe 1: Harold Budd Intimate Felt Pavilion
 - **AS-42**: Select preset `HAROLD BUDD · PAVILION`. Play single-note melodies with keys `A` through `'` on the chime strip. Set `TAPE MIX` to 25%.
-- **RB-26**: Select preset `2: HAROLD BUDD · PAVILION`. Set `DRY/WET` to 40%.
-- **Result**: Soft wooden hammer thuds with singing sympathetic resonance, melting into a shimmering cloud that blooms several seconds after each keystroke.
+- **RB-26**: Select preset `4: SOFT_FELT_ACOUSTIC_HALL`. Set `DRY/WET` to 38%. Set `pitch_boost` to `+3.0 dB` for acoustic wood warmth.
+- **Result**: Soft wooden hammer thuds with singing sympathetic resonance, melting into a warm reverberant cloud that blooms behind each keystroke.
 
 ### Recipe 2: Eno Music for Airports Generative Cloud
 - **AS-42**: Select preset `ENO · MUSIC FOR AIRPORTS`. Turn on `DRONE 1` (`SUB BASS`) and `DRONE 2` (`BEATING UNISON`). Set `GEN SPEED` to 10 o'clock.
-- **RB-26**: Select preset `3: ENO DUAL DRONE AMBIENT`.
-- **Result**: Self-evolving ambient soundscape that generates infinite non-repeating acoustic permutations. The RB-26's Transient Punch Ducking keeps the twin sub-bass drones perfectly clean and separated without bass clutter.
+- **RB-26**: Select preset `8: BLOOM_SHIMMER_VOID`. Set `pitch_boost` to `+6.0 dB`.
+- **Result**: Self-evolving ambient soundscape generating infinite non-repeating acoustic permutations. The RB-26's Transient Punch Ducking keeps the twin sub-bass drones perfectly clean, while the saturated pitch booster adds celestial harmonic presence.
 
 ### Recipe 3: Blade Runner Vangelis CS-80 Swell
 - **AS-42**: Select preset `VANGELIS · CS-80 BRASS`. Press `STRUM` to `FAST`. Hold chord keys `3`, `5`, and `7`.
-- **RB-26**: Select preset `4: BLADE RUNNER SHIMMER`.
-- **Result**: Massive, soaring polyphonic brass chord with sweeping +12st and +24st shimmer blooms that fill the stereo panorama.
+- **RB-26**: Select preset `6: CATHEDRAL_DIFFUSION`. Advance `pitch_boost` to `+9.0 dB` and set `stereo_width` to `160%`.
+- **Result**: Massive, soaring polyphonic brass chord with sweeping +12st shimmer blooms driven into warm analog saturation, filling the stereo panorama without digital harshness.
+
+### Recipe 4: Dynamic Freeze Saturated Soloist
+- **RB-26**: Engage `FREEZE HOLD` (`ON`) on preset `9: INFINITE_ETHEREAL_FREEZE`.
+- **Stimulus**: Strike an AS-42 chord or press QWERTY chime keys `1`, `4`, `7`.
+- **Feature Interaction**: Thanks to v1.4.4 live input excitation (-22 dB input injection during freeze), you can play live lead lines directly through the frozen texture. Advancing `pitch_boost` to `+7.5 dB` adds harmonic warmth to the sustaining backdrop. When finished, toggle `FREEZE HOLD` off to hear the space cleanly release over 4.5 seconds.
