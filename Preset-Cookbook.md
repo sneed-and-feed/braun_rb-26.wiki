@@ -22,7 +22,7 @@ The 15 factory presets are identical across native C++ plugin targets (VST3, CLA
 | **10** | **SUB_BASS_PRESERVER** | Studio Bass Mix | `4.5 s` | Punch Ducking (`85%`), Sub Mono (`150 Hz`) | Decoupled low-end preservation isolating kick/sub fundamentals while adding three-dimensional space. |
 | **11** | **WARP_CELESTIAL_OVERDRIVE** | Unbounded / Warp | `12.0 s` | Warp Mode, `+12st` Shimmer, `+6 dB` Boost | Supercritical octave shimmer pushed past unity feedback through Hermite soft saturation. |
 | **12** | **HAUNTED_TAPE_BEATING** | Unbounded / Warp | `8.0 s` | Warp Mode, `+7st / -7st` Fifths | Deep analog tape flutter with microtonal pitch beating and dark recursive feedback loops. |
-| **13** | **SUB_TRITONE_ABYSS** | Unbounded / Warp | `15.0 s` | Warp Mode, `-24st` Dimmer | Sub-octave gravitational pull sinking into saturated low-end resonance with wide dispersion. |
+| **13** | **SUB_TRITONE_ABYSS** | Unbounded / Warp | `15.0 s` | Warp Mode, `+7st / -12st` Abyss | Sub-octave gravitational pull sinking into saturated low-end resonance with wide dispersion. |
 | **14** | **METALLIC_COMB_DISINTEGRATION** | Unbounded / Warp | `6.0 s` | Warp Mode, `28 ms` Pitch Delay | Ultra-dense short delay flutter disintegrating into saturated metallic ringing and sidebands. |
 | **15** | **INFINITE_WARP_SINGULARITY** | Unbounded / Warp | `25.0 s` | Warp Mode, `95%` Regen, `+10 dB` Boost | Self-oscillating Klangdom shimmer sphere contained by $C^1$ Hermite boundary saturation. |
 
