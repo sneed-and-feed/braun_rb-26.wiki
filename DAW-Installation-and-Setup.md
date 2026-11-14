@@ -4,15 +4,15 @@ The BRAUN RB-26 is distributed in industry-standard audio plugin formats across 
 
 ---
 
-## 1. Distribution Packages (v1.4.4)
+## 1. Distribution Packages (v1.5.0)
 
-Precompiled release bundles are available on the **[GitHub Releases Page](https://github.com/sneed-and-feed/braun_rb-26/releases/tag/v1.4.4)**:
+Precompiled release bundles are available on the **[GitHub Releases Page](https://github.com/sneed-and-feed/braun_rb-26/releases/tag/v1.5.0)**:
 
 - **Windows x64**:
-  - **[`BRAUN_RB26-v1.4.4-Windows-x64.zip`](https://github.com/sneed-and-feed/braun_rb-26/releases/download/v1.4.4/BRAUN_RB26-v1.4.4-Windows-x64.zip)**: Complete distribution containing VST3 (`BRAUN_RB26.vst3`), CLAP (`BRAUN_RB26.clap`), Standalone executable (`BRAUN_RB26.exe`), and Web showcase.
-  - **[`BRAUN_RB26-v1.4.4-VST3-Windows-x64.zip`](https://github.com/sneed-and-feed/braun_rb-26/releases/download/v1.4.4/BRAUN_RB26-v1.4.4-VST3-Windows-x64.zip)**: Streamlined standalone VST3 bundle for quick drop-in DAW installation.
+  - **[`BRAUN_RB26-v1.5.0-Windows-x64.zip`](https://github.com/sneed-and-feed/braun_rb-26/releases/download/v1.5.0/BRAUN_RB26-v1.5.0-Windows-x64.zip)**: Complete distribution containing VST3 (`BRAUN_RB26.vst3`), CLAP (`BRAUN_RB26.clap`), Standalone executable (`BRAUN_RB26.exe`), and documentation.
+  - **[`BRAUN_RB26-v1.5.0-VST3-Windows-x64.zip`](https://github.com/sneed-and-feed/braun_rb-26/releases/download/v1.5.0/BRAUN_RB26-v1.5.0-VST3-Windows-x64.zip)**: Streamlined standalone VST3 bundle for quick drop-in DAW installation.
 - **macOS (Universal - Apple Silicon & Intel)**:
-  - **[`BRAUN_RB26-v1.4.4-macOS-Universal.zip`](https://github.com/sneed-and-feed/braun_rb-26/releases/download/v1.4.4/BRAUN_RB26-v1.4.4-macOS-Universal.zip)**: Universal binary bundle containing Audio Unit (`BRAUN_RB26.component`), VST3 (`BRAUN_RB26.vst3`), CLAP (`BRAUN_RB26.clap`), and Standalone application (`BRAUN_RB26.app`).
+  - **[`BRAUN_RB26-v1.5.0-macOS-Universal.zip`](https://github.com/sneed-and-feed/braun_rb-26/releases/download/v1.5.0/BRAUN_RB26-v1.5.0-macOS-Universal.zip)**: Universal binary bundle containing Audio Unit (`BRAUN_RB26.component`), VST3 (`BRAUN_RB26.vst3`), CLAP (`BRAUN_RB26.clap`), and Standalone application (`BRAUN_RB26.app`).
 - **Linux**: Native compilation via CMake produces standard VST3, CLAP, and Standalone binaries.
 
 ---
@@ -100,7 +100,7 @@ Run `./BRAUN_RB26` directly. It automatically interfaces with ALSA, JACK, and Pi
 3. Click **Rescan Plug-Ins**.
 4. Drag `BRAUN RB-26` onto an Audio Track, Return Bus (Send/Return aux), or Master Track.
 5. **Aux Bus Setup**: When used on a Return bus, set **DRY/WET** to `100% WET` on Deck 06.
-6. **Automation**: In Ableton Live, all 27 APVTS parameters (including `pitch_boost`) appear directly in the automation lane chooser.
+6. **Automation**: In Ableton Live, all 29 APVTS parameters (including `pitch_boost`, `manifold_type`, and `pitch_warp`) appear directly in the automation lane chooser.
 
 ### FL Studio
 1. Open **Options → Manage Plugins**.
@@ -124,20 +124,20 @@ Run `./BRAUN_RB26` directly. It automatically interfaces with ALSA, JACK, and Pi
 
 ---
 
-## 4. Architectural Host Features (v1.4.1 – v1.4.4)
+## 4. Architectural Host Features (v1.4.1 – v1.5.0)
 
-### Standby Power Switch Safeguard
+### Power Switch & Standby Bypass
 > [!IMPORTANT]
-> **Why does the plugin initialize in Standby mode (`power = false`) by default?**
+> **Power & Standby Modes (`power` parameter):**
 >
-> High-order algorithmic reverberators with infinite feedback networks, modal cavities, and pitch recirculators can generate sudden audio bursts if initialized simultaneously while a DAW project is rapidly restoring dozens of heavy audio tracks.
+> Native DAW/Standalone builds (`VST3`, `CLAP`, `AU`, `Standalone`) initialize **Active** (`power = true`) for immediate audio signal processing, while the zero-install Web Audio showcase initializes in **Standby** (`power = false`) to comply with browser autoplay policies.
 >
-> In accordance with Dieter Rams' principle of deliberate user intentionality, the RB-26 boots with its audio processing engine in **Standby**.
+> Engaging **Standby** cleanly flushes internal delay lines and enters transparent unity-gain dry bypass (ignoring stray MIDI Note-On triggers while honoring Note-Off/CC64), and triggering any onboard exciter button automatically wakes the processor.
 >
-> **To engage the audio engine:**
+> **To toggle the audio engine:**
 > - Click the circular orange **POWER** switch in the top toolbar.
 > - Or press the keyboard shortcut **`P`**.
-> - In your DAW, the `power` parameter is fully automatable via APVTS (0.0 = Standby, 1.0 = Active) and maps to MIDI CC 14.
+> - In your DAW, the `power` parameter is fully automatable via APVTS (0.0 = Standby, 1.0 = Active).
 
 ### DAW Host Parameter Context Menus (`showNativeMenu`)
 Starting in v1.4.2, right-clicking any rotary knob or label in Native UI mode triggers the DAW host's native context menu (`juce::AudioProcessorEditor::getHostContext()->getContextMenuForParameter()->showNativeMenu()`). This gives direct access to:

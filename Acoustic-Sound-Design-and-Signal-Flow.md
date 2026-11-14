@@ -1,6 +1,6 @@
 # Acoustic Sound Design & Signal-Flow Architecture
 
-The BRAUN RB-26 synthesizes acoustic space across seven dedicated functional decks, mapping **27 automatable APVTS parameters** and **22 rotary knob containers** to an authentic Dieter Rams 19" 2U rack enclosure.
+The BRAUN RB-26 synthesizes acoustic space across seven dedicated functional decks, mapping **29 automatable APVTS parameters** and **23 rotary knob containers** to an authentic Dieter Rams 19" 2U rack enclosure.
 
 ---
 
@@ -156,25 +156,25 @@ f(x) = \begin{cases} x & \text{if } \lvert x \rvert \le k \\ \mathrm{sgn}(x)\lef
 
 ---
 
-## 3. The 22 Physical Rotary Knob Containers
+## 3. The 23 Physical Rotary Knob Containers
 
-The RB-26 hardware panel organizes its 22 rotary knobs across six active decks:
+The RB-26 hardware panel organizes its 23 rotary knobs across six active decks:
 
 | Deck # | Deck Title | Knobs Count | Knob Container Element IDs |
 |---|---|---|---|
 | **01** | Pre-Delay & Acoustics | 3 | `knob-predelay`, `knob-diffusion`, `knob-input-trim` |
 | **02** | Low Tank & Modal Cavity | 4 | `knob-low-crossover`, `knob-damping-low`, `knob-low-punch`, `knob-mono-bass` |
 | **03** | High Tank Dynamics & Freeze | 3 | `knob-rt60-decay`, `knob-room-size`, `knob-damping-high` |
-| **04** | Pitch Diffusion & Booster | 5 | `knob-shimmer-send`, `knob-dimmer-send`, `knob-shim-dim-blend`, `knob-pitch-regen`, `knob-pitch-boost` |
+| **04** | Pitch Diffusion & Booster | 6 | `knob-shimmer-send`, `knob-dimmer-send`, `knob-shim-dim-blend`, `knob-pitch-regen`, `knob-pitch-delay`, `knob-pitch-boost` |
 | **05** | Tail Modulation | 3 | `knob-tail-mod-rate`, `knob-tail-mod-depth`, `knob-tail-bloom` |
 | **06** | Master Bus & Output | 4 | `knob-stereo-width`, `knob-early-late-mix`, `knob-dry-wet-mix`, `knob-output-trim` |
-| **Total** | **All Active Decks** | **22** | **22 Rotary Knobs** *(plus switches, buttons, and vector pad)* |
+| **Total** | **All Active Decks** | **23** | **23 Rotary Knobs** *(plus switches, buttons, and vector pad)* |
 
 ---
 
-## 4. Comprehensive 27-Parameter APVTS Table
+## 4. Comprehensive 29-Parameter APVTS Table
 
-The table below lists all **27 automatable APVTS parameters** defined in `source/plugin/Parameters.h` under `getParameterMetadataTable()`:
+The table below lists all **29 automatable APVTS parameters** defined in `source/plugin/Parameters.h` under `getParameterMetadataTable()`:
 
 | # | Deck | APVTS ID | Web ID | Parameter Name | Min | Max | Default | Unit | Description |
 |---|---|---|---|---|---|---|---|---|---|
@@ -188,20 +188,22 @@ The table below lists all **27 automatable APVTS parameters** defined in `source
 | **8** | Deck 03 | `room_size` | `roomSize` | Room Size | 0.1 | 4.0 | 1.0 | - | Geometric delay length scaling factor |
 | **9** | Deck 03 | `decay_rt60_sec` | `decayRt60Sec` | Decay Time (RT60) | 0.2 | 30.0 | 6.5 | s | Mid-band reverberation decay time (T60) |
 | **10** | Deck 03 | `high_damping_hz` | `highDampingHz` | High Damping Freq | 1000.0 | 20000.0 | 1800.0 | Hz | High-frequency acoustic air absorption cutoff |
-| **11** | Deck 03 | `freeze_hold` | `freezeHold` | Freeze Hold | 0.0 | 1.0 | 0.0 | Bool | Infinite reverberation hold switch |
-| **12** | Deck 04 | `shimmer_send` | `shimmerSend` | Shimmer Send | 0.0 | 1.0 | 0.40 | % | Upward pitch-shifted reflection injection |
-| **13** | Deck 04 | `dimmer_send` | `dimmerSend` | Dimmer Send | 0.0 | 1.0 | 0.35 | % | Downward sub-harmonic reflection injection |
-| **14** | Deck 04 | `shimmer_interval` | `shimmerInterval` | Shimmer Pitch Interval | 0 | 2 | 1 (+12st) | Choice | Shimmer interval (+7st, +12st, +24st) |
-| **15** | Deck 04 | `dimmer_interval` | `dimmerInterval` | Dimmer Pitch Interval | 0 | 2 | 2 (-12st) | Choice | Dimmer interval (-2st, -7st, -12st) |
-| **16** | Deck 04 | `pitch_blend` | `pitchBlend` | Pitch Blend (Dim/Shim) | -1.0 | +1.0 | 0.0 | - | Balance macro between Dimmer and Shimmer |
-| **17** | Deck 04 | `pitch_feedback` | `pitchFeedback` | Pitch Feedback | 0.0 | 0.95 | 0.45 | % | Recirculation gain for pitch feedback loop |
-| **18** | Deck 04 | `pitch_delay_ms` | `pitchDelayMs` | Pitch Delay | 20.0 | 500.0 | 150.0 | ms | Decoupled pitch delay buffer offset |
-| **19** | Deck 04 | `pitch_boost` | `pitchBoost` | Pitch Booster | 0.0 | 18.0 | 0.0 | dB | Pitch return overdrive with Hermite saturation |
-| **20** | Deck 05 | `tail_mod_rate_hz` | `tailModRateHz` | Tail Mod Rate | 0.05 | 5.0 | 0.65 | Hz | Golden-ratio LFO tail modulation rate |
-| **21** | Deck 05 | `tail_mod_depth_ms` | `tailModDepthMs` | Tail Mod Depth | 0.0 | 5.0 | 2.25 | ms | Delay excursion depth for tail chorus |
-| **22** | Deck 05 | `tail_bloom_ms` | `tailBloomMs` | Tail Bloom Attack | 20.0 | 300.0 | 85.0 | ms | Attack delay preserving transient clarity |
-| **23** | Deck 06 | `early_late_mix` | `earlyLateMix` | Early / Late Mix | 0.0 | 1.0 | 0.50 | % | Balance between early reflections and tank |
-| **24** | Deck 06 | `stereo_width` | `stereoWidth` | Stereo Width | 0.0 | 2.0 | 1.0 | % | Mid/Side spatial decorrelation width |
-| **25** | Deck 06 | `dry_wet_mix` | `dryWetMix` | Dry / Wet Mix | 0.0 | 1.0 | 0.40 | % | Equal-power master mix blend |
-| **26** | Deck 06 | `output_trim_db` | `outputTrimDb` | Output Trim | -24.0 | +12.0 | 0.0 | dB | Master output makeup gain |
-| **27** | Deck 06 | `limiter_enable` | `limiterEnable` | Master Limiter | 0.0 | 1.0 | 1.0 | Bool | Hermite soft limiter on master output |
+| **11** | Deck 03 | `manifold_type` | `manifoldType` | Acoustic Manifold | 0 | 3 | 0 | Choice | 4-way non-Euclidean manifold topology |
+| **12** | Deck 03 | `freeze_hold` | `freezeHold` | Freeze Hold | 0.0 | 1.0 | 0.0 | Bool | Infinite reverberation hold switch |
+| **13** | Deck 04 | `shimmer_send` | `shimmerSend` | Shimmer Send | 0.0 | 1.0 | 0.40 | % | Upward pitch-shifted reflection injection |
+| **14** | Deck 04 | `dimmer_send` | `dimmerSend` | Dimmer Send | 0.0 | 1.0 | 0.35 | % | Downward sub-harmonic reflection injection |
+| **15** | Deck 04 | `shimmer_interval` | `shimmerInterval` | Shimmer Pitch Interval | 0 | 2 | 1 (+12st) | Choice | Shimmer interval (+7st, +12st, +24st) |
+| **16** | Deck 04 | `dimmer_interval` | `dimmerInterval` | Dimmer Pitch Interval | 0 | 2 | 2 (-12st) | Choice | Dimmer interval (-2st, -7st, -12st) |
+| **17** | Deck 04 | `pitch_blend` | `pitchBlend` | Pitch Blend (Dim/Shim) | -1.0 | +1.0 | 0.0 | - | Balance macro between Dimmer and Shimmer |
+| **18** | Deck 04 | `pitch_feedback` | `pitchFeedback` | Pitch Feedback | 0.0 | 0.95 | 0.45 | % | Recirculation gain for pitch feedback loop |
+| **19** | Deck 04 | `pitch_delay_ms` | `pitchDelayMs` | Pitch Delay | 20.0 | 500.0 | 150.0 | ms | Decoupled pitch delay buffer offset |
+| **20** | Deck 04 | `pitch_boost` | `pitchBoost` | Pitch Booster | 0.0 | 18.0 | 0.0 | dB | Pitch return overdrive with Hermite saturation |
+| **21** | Deck 04 | `pitch_warp` | `pitchWarp` | Pitch Warp Mode | 0.0 | 1.0 | 0.0 | Bool | Supercritical unbounded feedback & tape flutter |
+| **22** | Deck 05 | `tail_mod_rate_hz` | `tailModRateHz` | Tail Mod Rate | 0.05 | 5.0 | 0.65 | Hz | Golden-ratio LFO tail modulation rate |
+| **23** | Deck 05 | `tail_mod_depth_ms` | `tailModDepthMs` | Tail Mod Depth | 0.0 | 5.0 | 2.25 | ms | Delay excursion depth for tail chorus |
+| **24** | Deck 05 | `tail_bloom_ms` | `tailBloomMs` | Tail Bloom Attack | 20.0 | 300.0 | 85.0 | ms | Attack delay preserving transient clarity |
+| **25** | Deck 06 | `early_late_mix` | `earlyLateMix` | Early / Late Mix | 0.0 | 1.0 | 0.50 | % | Balance between early reflections and tank |
+| **26** | Deck 06 | `stereo_width` | `stereoWidth` | Stereo Width | 0.0 | 2.0 | 1.0 | % | Mid/Side spatial decorrelation width |
+| **27** | Deck 06 | `dry_wet_mix` | `dryWetMix` | Dry / Wet Mix | 0.0 | 1.0 | 0.40 | % | Equal-power master mix blend |
+| **28** | Deck 06 | `output_trim_db` | `outputTrimDb` | Output Trim | -24.0 | +12.0 | 0.0 | dB | Master output makeup gain |
+| **29** | Deck 06 | `limiter_enable` | `limiterEnable` | Master Limiter | 0.0 | 1.0 | 1.0 | Bool | Hermite soft limiter on master output |

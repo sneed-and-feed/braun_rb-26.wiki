@@ -1,9 +1,9 @@
 # BRAUN RB-26 · Master Studio Reverberator
 
-[![Verification: 100% PASS](https://img.shields.io/badge/Verification-100%25%20PASS%20(389%2F389)-24FF6A?style=for-the-badge&logo=checkmarx)](https://github.com/sneed-and-feed/braun_rb-26/blob/master/VERIFICATION_CHECKLIST.md)
-[![Version: 1.4.4](https://img.shields.io/badge/Version-1.4.4-EE592B?style=for-the-badge)](https://github.com/sneed-and-feed/braun_rb-26/releases/tag/v1.4.4)
-[![Windows VST3 & CLAP](https://img.shields.io/badge/Windows-VST3%20%7C%20CLAP%20%7C%20Standalone-blue?style=for-the-badge&logo=windows)](https://github.com/sneed-and-feed/braun_rb-26/releases/download/v1.4.4/BRAUN_RB26-v1.4.4-Windows-x64.zip)
-[![macOS AU & VST3](https://img.shields.io/badge/macOS-AU%20%7C%20VST3%20%7C%20CLAP%20%7C%20Standalone-white?style=for-the-badge&logo=apple)](https://github.com/sneed-and-feed/braun_rb-26/releases/download/v1.4.4/BRAUN_RB26-v1.4.4-macOS-Universal.zip)
+[![Verification: 100% PASS](https://img.shields.io/badge/Verification-100%25%20PASS%20(395%2F395)-24FF6A?style=for-the-badge&logo=checkmarx)](https://github.com/sneed-and-feed/braun_rb-26/blob/main/VERIFICATION_CHECKLIST.md)
+[![Version: 1.5.0](https://img.shields.io/badge/Version-1.5.0-EE592B?style=for-the-badge)](https://github.com/sneed-and-feed/braun_rb-26/releases/tag/v1.5.0)
+[![Windows VST3 & CLAP](https://img.shields.io/badge/Windows-VST3%20%7C%20CLAP%20%7C%20Standalone-blue?style=for-the-badge&logo=windows)](https://github.com/sneed-and-feed/braun_rb-26/releases/download/v1.5.0/BRAUN_RB26-v1.5.0-Windows-x64.zip)
+[![macOS AU & VST3](https://img.shields.io/badge/macOS-AU%20%7C%20VST3%20%7C%20CLAP%20%7C%20Standalone-white?style=for-the-badge&logo=apple)](https://github.com/sneed-and-feed/braun_rb-26/releases/download/v1.5.0/BRAUN_RB26-v1.5.0-macOS-Universal.zip)
 [![Web Audio API](https://img.shields.io/badge/Web%20Audio-100%25%20Client--Side-4A4A4A?style=for-the-badge)](https://sneed-and-feed.github.io/)
 
 > *"Weniger, aber besser" — Less, but better.*  
@@ -13,7 +13,7 @@ Welcome to the official **BRAUN RB-26** technical documentation and knowledge ba
 
 The RB-26 is a research-grade algorithmic reverberator and spatial acoustic synthesizer designed strictly according to the functionalist principles of Dieter Rams and 1960s Braun industrial design. It ships as native **VST3**, **CLAP**, **AU/AUv3**, and **Standalone** plugin formats for **Windows**, **macOS** (Universal Apple Silicon & Intel), and **Linux**, compiled from a single real-time safe C++20 DSP core, alongside a zero-install **Web Audio API** showcase running client-side in any modern browser.
 
-The RB-26 interface provides **27 automatable APVTS parameters** mapped across **22 rotary knob containers**, tactile rocker switches, interactive vector modulation, and a 4-mode CRT vector scope across 7 functional decks.
+The RB-26 interface provides **29 automatable APVTS parameters** mapped across **23 rotary knob containers**, tactile rocker switches, interactive vector modulation, and a 4-mode CRT vector scope across 7 functional decks.
 
 ---
 
@@ -23,8 +23,8 @@ The RB-26 interface provides **27 automatable APVTS parameters** mapped across *
 |---|---|
 | **[DAW Installation & Setup](DAW-Installation-and-Setup)** | Step-by-step setup for Windows, macOS, Linux, and major DAWs (Ableton, FL Studio, Reaper, Logic Pro, Bitwig). |
 | **[Compiling from Source](Compiling-from-Source)** | Multi-platform CMake build guide, dependencies, Linux WebKitGTK packages, and test suite controls. |
-| **[Acoustic Sound Design & Signal Flow](Acoustic-Sound-Design-and-Signal-Flow)** | Complete signal flow, 27 APVTS parameters, Deck 04 Pitch Booster drive, 4 non-Euclidean manifolds, and CRT vector scope. |
-| **[Preset Cookbook & Studio Recipes](Preset-Cookbook)** | Deep dive into the 10 curated factory presets, Harold Budd felt piano acoustics, Pitch Booster overdrive recipes, and AS-42 pairings. |
+| **[Acoustic Sound Design & Signal Flow](Acoustic-Sound-Design-and-Signal-Flow)** | Complete signal flow, 29 APVTS parameters, Deck 04 Pitch Booster drive, 4 non-Euclidean manifolds, and CRT vector scope. |
+| **[Preset Cookbook & Studio Recipes](Preset-Cookbook)** | Deep dive into the 15 curated factory presets, Harold Budd felt piano acoustics, Pitch Booster overdrive recipes, and AS-42 pairings. |
 
 ---
 
@@ -80,9 +80,14 @@ Deck 07 provides an onboard stimulus engine featuring a physically-modeled Harol
 
 ---
 
-## Recent Releases & Architectural Changelog (up to v1.4.4)
+## Recent Releases & Architectural Changelog (up to v1.5.0)
 
 The RB-26 codebase is continuously hardened against real-world production environments and DAW host edge cases:
+
+- **v1.5.0 (192 kHz Buffer Architecture, Shepard Shimmer Fix & Lifecycle Synchronization)**:
+  - **Shepard-Risset Barber-Pole Shimmer Fix**: Restored signed delay-slope phase velocity `(1.0f - rm) / mWindowSamples` across L/R voices so upward `BarberShimmer` voices ($r_m > 1$) genuinely shift upward with $C^1$ continuity across unison, and calibrated internal `ShepardPitchSpiral` depth to linear `1.0f` inside `PitchShifter`.
+  - **192 kHz Non-Truncation & Idle Gate Protection**: Expanded pre-delay and pitch-delay ring buffers to $262{,}144$ samples ($2^{18}$), dual-tap/spiral pitch windows to $131{,}072$ samples ($2^{17}$), and Dimmer circulation delay to $65{,}536$ samples ($2^{16}$); extended the idle silence gate to cover sample-rate-scaled late Early Reflections and stereo-offset pitch delays.
+  - **Thread-Safe Lifecycle & IPC Synchronization**: Made `setPower()` idempotent to preserve live reverb tails, eliminated cross-thread `reset()` data races via audio-thread-deferred FIFO flushes, isolated Standby from ghost MIDI Note-On triggers while preserving auto-wake exciter impulses, suppressed WebView `setPower` IPC echo loops, and unified Web Audio 4-manifold FDN primes and `tail_mod_depth_ms` (`[0, 5.0] ms`) scaling.
 
 - **v1.4.4 (Freeze Decay Release Calibration & UI Toggle Synchronization)**:
   - **Acoustic Release Calibration**: Recalibrated preset `INFINITE_ETHEREAL_FREEZE` to `decayRt60Sec = 4.5s` and `pitchFeedback = 0.25` so toggling freeze off audibly and cleanly releases within 2 to 4.5 seconds instead of lingering indefinitely.
