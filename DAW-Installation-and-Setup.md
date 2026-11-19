@@ -4,15 +4,15 @@ The BRAUN RB-26 is distributed in industry-standard audio plugin formats across 
 
 ---
 
-## 1. Distribution Packages (v1.5.0)
+## 1. Distribution Packages (v1.5.1)
 
-Precompiled release bundles are available on the **[GitHub Releases Page](https://github.com/sneed-and-feed/braun_rb-26/releases/tag/v1.5.0)**:
+Precompiled release bundles are available on the **[GitHub Releases Page](https://github.com/sneed-and-feed/braun_rb-26/releases/tag/v1.5.1)**:
 
 - **Windows x64**:
-  - **[`BRAUN_RB26-v1.5.0-Windows-x64.zip`](https://github.com/sneed-and-feed/braun_rb-26/releases/download/v1.5.0/BRAUN_RB26-v1.5.0-Windows-x64.zip)**: Complete distribution containing VST3 (`BRAUN_RB26.vst3`), CLAP (`BRAUN_RB26.clap`), Standalone executable (`BRAUN_RB26.exe`), and documentation.
-  - **[`BRAUN_RB26-v1.5.0-VST3-Windows-x64.zip`](https://github.com/sneed-and-feed/braun_rb-26/releases/download/v1.5.0/BRAUN_RB26-v1.5.0-VST3-Windows-x64.zip)**: Streamlined standalone VST3 bundle for quick drop-in DAW installation.
+  - **[`BRAUN_RB26-v1.5.1-Windows-x64.zip`](https://github.com/sneed-and-feed/braun_rb-26/releases/download/v1.5.1/BRAUN_RB26-v1.5.1-Windows-x64.zip)**: Complete distribution containing VST3 (`BRAUN_RB26.vst3`), CLAP (`BRAUN_RB26.clap`), Standalone executable (`BRAUN_RB26.exe`), and documentation.
+  - **[`BRAUN_RB26-v1.5.1-VST3-Windows-x64.zip`](https://github.com/sneed-and-feed/braun_rb-26/releases/download/v1.5.1/BRAUN_RB26-v1.5.1-VST3-Windows-x64.zip)**: Streamlined standalone VST3 bundle for quick drop-in DAW installation.
 - **macOS (Universal - Apple Silicon & Intel)**:
-  - **[`BRAUN_RB26-v1.5.0-macOS-Universal.zip`](https://github.com/sneed-and-feed/braun_rb-26/releases/download/v1.5.0/BRAUN_RB26-v1.5.0-macOS-Universal.zip)**: Universal binary bundle containing Audio Unit (`BRAUN_RB26.component`), VST3 (`BRAUN_RB26.vst3`), CLAP (`BRAUN_RB26.clap`), and Standalone application (`BRAUN_RB26.app`).
+  - **[`BRAUN_RB26-v1.5.1-macOS-Universal.zip`](https://github.com/sneed-and-feed/braun_rb-26/releases/download/v1.5.1/BRAUN_RB26-v1.5.1-macOS-Universal.zip)**: Universal binary bundle containing Audio Unit (`BRAUN_RB26.component`), VST3 (`BRAUN_RB26.vst3`), CLAP (`BRAUN_RB26.clap`), and Standalone application (`BRAUN_RB26.app`).
 - **Linux**: Native compilation via CMake produces standard VST3, CLAP, and Standalone binaries.
 
 ---
@@ -124,7 +124,7 @@ Run `./BRAUN_RB26` directly. It automatically interfaces with ALSA, JACK, and Pi
 
 ---
 
-## 4. Architectural Host Features (v1.4.1 – v1.5.0)
+## 4. Architectural Host Features (v1.4.1 – v1.5.1)
 
 ### Power Switch & Standby Bypass
 > [!IMPORTANT]

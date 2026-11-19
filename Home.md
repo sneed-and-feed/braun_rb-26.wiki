@@ -1,9 +1,9 @@
 # BRAUN RB-26 · Master Studio Reverberator
 
 [![Verification: 100% PASS](https://img.shields.io/badge/Verification-100%25%20PASS%20(395%2F395)-24FF6A?style=for-the-badge&logo=checkmarx)](https://github.com/sneed-and-feed/braun_rb-26/blob/main/VERIFICATION_CHECKLIST.md)
-[![Version: 1.5.0](https://img.shields.io/badge/Version-1.5.0-EE592B?style=for-the-badge)](https://github.com/sneed-and-feed/braun_rb-26/releases/tag/v1.5.0)
-[![Windows VST3 & CLAP](https://img.shields.io/badge/Windows-VST3%20%7C%20CLAP%20%7C%20Standalone-blue?style=for-the-badge&logo=windows)](https://github.com/sneed-and-feed/braun_rb-26/releases/download/v1.5.0/BRAUN_RB26-v1.5.0-Windows-x64.zip)
-[![macOS AU & VST3](https://img.shields.io/badge/macOS-AU%20%7C%20VST3%20%7C%20CLAP%20%7C%20Standalone-white?style=for-the-badge&logo=apple)](https://github.com/sneed-and-feed/braun_rb-26/releases/download/v1.5.0/BRAUN_RB26-v1.5.0-macOS-Universal.zip)
+[![Version: 1.5.1](https://img.shields.io/badge/Version-1.5.1-EE592B?style=for-the-badge)](https://github.com/sneed-and-feed/braun_rb-26/releases/tag/v1.5.1)
+[![Windows VST3 & CLAP](https://img.shields.io/badge/Windows-VST3%20%7C%20CLAP%20%7C%20Standalone-blue?style=for-the-badge&logo=windows)](https://github.com/sneed-and-feed/braun_rb-26/releases/download/v1.5.1/BRAUN_RB26-v1.5.1-Windows-x64.zip)
+[![macOS AU & VST3](https://img.shields.io/badge/macOS-AU%20%7C%20VST3%20%7C%20CLAP%20%7C%20Standalone-white?style=for-the-badge&logo=apple)](https://github.com/sneed-and-feed/braun_rb-26/releases/download/v1.5.1/BRAUN_RB26-v1.5.1-macOS-Universal.zip)
 [![Web Audio API](https://img.shields.io/badge/Web%20Audio-100%25%20Client--Side-4A4A4A?style=for-the-badge)](https://sneed-and-feed.github.io/)
 
 > *"Weniger, aber besser" — Less, but better.*  
@@ -80,9 +80,13 @@ Deck 07 provides an onboard stimulus engine featuring a physically-modeled Harol
 
 ---
 
-## Recent Releases & Architectural Changelog (up to v1.5.0)
+## Recent Releases & Architectural Changelog (up to v1.5.1)
 
 The RB-26 codebase is continuously hardened against real-world production environments and DAW host edge cases:
+
+- **v1.5.1 (Windows Standalone Dual-Clock ASRC, VB-Cable Passthrough Stability & Sleep/Wake Recovery)**:
+  - **Lock-Free 4-Point Hermite ASRC Duplex Bridge**: Isolates separate-clock Windows capture (e.g. VB-Cable virtual cable) and hardware render endpoints onto independent threads bridged by an overdamped PI-locked elastic ring buffer, eliminating long-uptime clock-drift packet drops and `zeromem` clicks even in Standby passthrough.
+  - **S3/S0 Modern Standby Sleep/Wake & Invalidated Endpoint Recovery**: Cleanly closes WASAPI/DirectSound streams on suspend and restores preserved multi-device setups across `D3 -> D0` codec wake transitions, while guarding against `AUDCLNT_E_DEVICE_INVALIDATED` callback storms, Windows EcoQoS background power throttling, and minimized WebView2 IPC backlogs.
 
 - **v1.5.0 (192 kHz Buffer Architecture, Shepard Shimmer Fix & Lifecycle Synchronization)**:
   - **Shepard-Risset Barber-Pole Shimmer Fix**: Restored signed delay-slope phase velocity `(1.0f - rm) / mWindowSamples` across L/R voices so upward `BarberShimmer` voices ($r_m > 1$) genuinely shift upward with $C^1$ continuity across unison, and calibrated internal `ShepardPitchSpiral` depth to linear `1.0f` inside `PitchShifter`.
